@@ -515,7 +515,17 @@ function navLink() {
 function scrollNav() {
   const targetLink = navLink();
   if (targetLink) {
-    targetLink.scrollIntoView({ block: "center" });
+    // Centre the link inside the nav's own scroller only. scrollIntoView also scrolls the window,
+    // which pulled a page opened at a #heading back up after the browser had jumped to it.
+    let box = targetLink.parentElement;
+    while (box && box !== document.body && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) {
+      box = box.parentElement;
+    }
+    if (box && box !== document.body) {
+      const link = targetLink.getBoundingClientRect();
+      const frame = box.getBoundingClientRect();
+      box.scrollTop += link.top - frame.top - (frame.height - link.height) / 2;
+    }
     targetLink.removeAttribute('href');
   }
 }
