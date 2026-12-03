@@ -1,28 +1,100 @@
-// Generates assets/js/grace-words.js from GRACE-lang.md: the GRACE highlighter's word
-// lists, never hand-written (the same `Term <name>:` declarations check.py derives its
-// reserved tokens from). Usage: node tools/grace-words.mjs [path/to/GRACE-lang.md]
-import { readFileSync, writeFileSync } from "node:fs";
+// Generates assets/js/grace-words.js from GRACE-lang.md: the GRACE highlighter's words and colours, never
+// hand-written. The words are the fixed words, by group, as GRACE-lang.md lists them under its heading
+// "The fixed words": a group's line ("Must and may:"), then a `Term <WORD>: <line>` line for each of its words.
+// Usage: node tools/grace-words.mjs [path/to/GRACE-lang.md]
+//
+// GROUPS and CLASSES are the one table of classes, for the theme's script (grace-highlight.js) and for a site that
+// colours its rules at the build (grace-commons' _plugins/fixed_words.rb reads this file's output): one colour for
+// each group of fixed words (Scott, 2026-12-03 12:27 to 12:32 PM Central: red left out, since it reads as danger;
+// plain words gray, the label light gray), the action names, and the note lines as they were. Light-mode classes
+// only; INKs makes dark. Each group is GRACE-lang.md's (`from`), with one change (Scott, 12:51 PM: "PRECEDES ...
+// Should be under TIME:? or Timing"): the time words form one group, Timing, the endings of a rule with PRECEDES and
+// DOES NOT PRECEDE taken out of the conditions (`move`). A group or a word GRACE-lang.md has and this table does not
+// place, or the other way round, stops the generator.
+import { readFileSync, writeFileSync } from "node:fs"
 
-const src = process.argv[2] || "../grace-commons/GRACE-lang.md";
-const g = readFileSync(src, "utf8");
-const caps = (s) => [...new Set(s.match(/\b[A-Z]{2,}\b/g) || [])];
+const GROUPS = [
+  { name: "Must and may", from: "Must and may", class: "text-blue-700" },
+  { name: "How many", from: "How many", class: "text-orange-700" },
+  // IF, THEN, WHEN and the condition operators
+  { name: "Conditions", from: "Conditions", class: "text-purple-700" },
+  {
+    name: "Timing",
+    from: "Endings of a rule",
+    move: ["PRECEDES", "DOES NOT PRECEDE"],
+    class: "text-green-700",
+  },
+  // no colour ruled for it; it reads as a plain word
+  { name: "Authority", from: "Authority", class: null },
+]
+const CLASSES = {
+  action: "text-cyan-700", // [Add] and the other action names
+  plain: "text-neutral-600", // a rule's other words
+  label: "text-neutral-400", // a rule's label: `Operation 35:`
+  surface: "opacity-60", // a WHY:, UX:, PROVISIONAL: or NOTE: line, whole
+}
+
+const src = process.argv[2] || "../grace-commons/how/GRACE-lang.md"
+const g = readFileSync(src, "utf8")
+const caps = (s) => [...new Set(s.match(/\b[A-Z]{2,}\b/g) || [])]
 const term = (name) => {
-  const m = g.match(new RegExp("^Term " + name.replace(/ /g, " ") + ":(.*)$", "m"));
-  if (!m) throw new Error(`GRACE-lang.md has no "Term ${name}:" line`);
-  return caps(m[1]);
-};
+  const m = g.match(new RegExp("^Term " + name + ":(.*)$", "m"))
+  if (!m) throw new Error(`GRACE-lang.md has no "Term ${name}:" line`)
+  return caps(m[1])
+}
 
-const modal = term("modal").filter((w) => w !== "NOT"); // MUST, MAY; NOT joins as MUST NOT
-const surface = term("surface");
-const reserved = new Set();
-for (const n of ["reserved token", "quantifier", "condition operator", "tail",
-                 "reserved grammar verbs", "value sets"]) term(n).forEach((w) => reserved.add(w));
-modal.forEach((w) => reserved.delete(w));
-surface.forEach((w) => reserved.delete(w));
+// the fixed words by group, in GRACE-lang.md's order
+const groups = []
+let inside = false
+for (const line of g.split("\n")) {
+  const h = line.match(/^#+ (.*)$/)
+  if (h) {
+    if (inside) break
+    inside = h[1].trim() === "The fixed words"
+    continue
+  }
+  if (!inside) continue
+  const t = line.match(/^Term ([A-Z]+(?: [A-Z]+)*): /)
+  const l = line.match(/^([A-Z][^:]*):$/)
+  if (l) groups.push({ name: l[1], words: [] })
+  else if (t) {
+    if (!groups.length)
+      throw new Error(`GRACE-lang.md: "${t[1]}" stands under no group`)
+    groups.at(-1).words.push(t[1])
+  }
+}
+if (!groups.length)
+  throw new Error('GRACE-lang.md has no group under "The fixed words"')
+const all = groups.flatMap((gr) => gr.words)
+const moved = GROUPS.flatMap((x) => x.move || [])
+for (const w of moved)
+  if (!all.includes(w))
+    throw new Error(`GRACE-lang.md has no fixed word "${w}"`)
+for (const gr of groups)
+  if (!GROUPS.some((x) => x.from === gr.name))
+    throw new Error(`no group of the table takes "${gr.name}"`)
+const out = GROUPS.map((x) => {
+  const gr = groups.find((y) => y.name === x.from)
+  if (!gr) throw new Error(`GRACE-lang.md has no group "${x.from}"`)
+  const words = gr.words.filter((w) => !moved.includes(w)).concat(x.move || [])
+  return { name: x.name, words, class: x.class }
+})
 
-const words = { modal, surface, reserved: [...reserved].sort() };
-writeFileSync("assets/js/grace-words.js",
+const words = {
+  surface: term("surface"),
+  groups: out,
+  classes: CLASSES,
+}
+writeFileSync(
+  "assets/js/grace-words.js",
   "// @generated by tools/grace-words.mjs from GRACE-lang.md. DO NOT EDIT.\n" +
-  "window.GRACE_WORDS = " + JSON.stringify(words, null, 2) + ";\n");
-console.log("grace-words:", words.modal.length, "modal,", words.surface.length, "surface,",
-  words.reserved.length, "reserved");
+    "window.GRACE_WORDS = " +
+    JSON.stringify(words, null, 2) +
+    ";\n"
+)
+console.log(
+  "grace-words:",
+  words.groups.map((gr) => `${gr.name} ${gr.words.length}`).join(", ") + ";",
+  words.surface.length,
+  "surface"
+)

@@ -55,9 +55,14 @@ keep what works, swap what doesn't. Read this before touching a class.
   (Scott, 2026-11-12: "remove your unset to proses max-width and we will have typography"). Its colors are re-pointed once in `_tailwind/app.css` (the plugin bakes literal
   grays INKs cannot flip); never `prose-invert`.
 - GRACE rule blocks are colored by `assets/js/grace-highlight.js`; its words are generated
-  (`npm run grace-words`) from GRACE-lang.md's `Term` lines, never hand-written. Color only,
-  as highlighters do (no weight changes): MUST, MAY, MUST NOT orange; other reserved words
-  violet; [Actions] sky; labels and WHY/UX/NOTE lines dimmed. Brand stays for the one action.
+  (`npm run grace-words`) from GRACE-lang.md's fixed words, never hand-written. Color only,
+  as highlighters do (no weight changes), one color for each group of fixed words (Scott,
+  2026-12-03; red left out, it reads as danger): must and may blue, how many orange,
+  conditions purple, timing green (the endings of a rule, with PRECEDES and DOES NOT
+  PRECEDE); [Actions] cyan; a rule's other words gray, its label light gray; WHY/UX/NOTE
+  lines dimmed. The groups and classes are one table, in tools/grace-words.mjs, written
+  into grace-words.js, which a site that colors rules at its build reads too. Brand stays
+  for the one action.
 - Sizes are rem, always (Scott, 2026-11-12: "always REM"): em compounds where elements nest
   (code in a table cell). Code is `prose-code:text-[0.75rem]`: the mono face reads larger than
   Alliance at the same size.

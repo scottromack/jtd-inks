@@ -44,6 +44,7 @@
 @source "../assets/js/topology.js";
 @source "../assets/js/just-the-docs.js";
 @source "../assets/js/grace-highlight.js";
+@source "../assets/js/grace-words.js";
 
 /* One focus color for the whole site: brand, as the style rules keep it for the one action
    and focus. Replaces the browser's default blue on every focusable thing; form controls

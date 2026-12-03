@@ -23,7 +23,7 @@
     "serve": "bundle exec jekyll serve",
     "predev": "lsof -ti :4000 | xargs kill 2>/dev/null || true",
     "dev": "npm-run-all --parallel css:watch serve",
-    "grace-words": "node tools/grace-words.mjs ../grace-commons/GRACE-lang.md"
+    "grace-words": "node tools/grace-words.mjs ../grace-commons/how/GRACE-lang.md"
   },
   "prettier": {
     "endOfLine": "lf",
