@@ -14,7 +14,7 @@ window.GRACE_WORDS = {
         "MUST NOT",
         "MAY"
       ],
-      "class": "text-blue-700"
+      "class": "text-blue-600"
     },
     {
       "name": "How many",
@@ -23,7 +23,7 @@ window.GRACE_WORDS = {
         "EXACTLY ONE",
         "EXACTLY ONE OF"
       ],
-      "class": "text-orange-700"
+      "class": "text-orange-600"
     },
     {
       "name": "Conditions",
@@ -41,7 +41,7 @@ window.GRACE_WORDS = {
         "AND",
         "OR"
       ],
-      "class": "text-purple-700"
+      "class": "text-purple-600"
     },
     {
       "name": "Timing",
@@ -54,18 +54,18 @@ window.GRACE_WORDS = {
         "PRECEDES",
         "DOES NOT PRECEDE"
       ],
-      "class": "text-green-700"
+      "class": "text-green-600"
     },
     {
       "name": "Authority",
       "words": [
         "IS AUTHORITATIVE FOR"
       ],
-      "class": "text-fuchsia-700"
+      "class": "text-fuchsia-600"
     }
   ],
   "classes": {
-    "action": "text-cyan-700",
+    "action": "text-cyan-600",
     "plain": "text-neutral-600",
     "label": "text-neutral-400",
     "surface": "opacity-60"

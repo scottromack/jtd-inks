@@ -81,7 +81,7 @@ const out = GROUPS.map((x) => {
 })
 
 const words = {
-  surface: term("surface"),
+  surface: term("force"), // GRACE lang's Term force (was Term surface, renamed 2026-12-04)
   groups: out,
   classes: CLASSES,
 }
