@@ -41,7 +41,7 @@ window.GRACE_WORDS = {
         "AND",
         "OR"
       ],
-      "class": "text-purple-700"
+      "class": "text-violet-700"
     },
     {
       "name": "Timing",
