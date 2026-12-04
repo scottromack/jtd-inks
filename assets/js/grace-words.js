@@ -61,7 +61,7 @@ window.GRACE_WORDS = {
       "words": [
         "IS AUTHORITATIVE FOR"
       ],
-      "class": null
+      "class": "text-fuchsia-700"
     }
   ],
   "classes": {

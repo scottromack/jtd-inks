@@ -24,8 +24,8 @@ const GROUPS = [
     move: ["PRECEDES", "DOES NOT PRECEDE"],
     class: "text-green-700",
   },
-  // no colour ruled for it; it reads as a plain word
-  { name: "Authority", from: "Authority", class: null },
+  // IS AUTHORITATIVE FOR (Scott, 2026-12-04 11:11 AM: magenta, "like we already agreed")
+  { name: "Authority", from: "Authority", class: "text-fuchsia-700" },
 ]
 const CLASSES = {
   action: "text-cyan-700", // [Add] and the other action names
