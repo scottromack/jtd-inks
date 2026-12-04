@@ -14,21 +14,21 @@
 import { readFileSync, writeFileSync } from "node:fs"
 
 const GROUPS = [
-  { name: "Must and may", from: "Must and may", class: "text-blue-700" },
-  { name: "How many", from: "How many", class: "text-orange-700" },
+  { name: "Must and may", from: "Must and may", class: "text-blue-600" },
+  { name: "How many", from: "How many", class: "text-orange-600" },
   // IF, THEN, WHEN and the condition operators
-  { name: "Conditions", from: "Conditions", class: "text-purple-700" },
+  { name: "Conditions", from: "Conditions", class: "text-purple-600" },
   {
     name: "Timing",
     from: "Endings of a rule",
     move: ["PRECEDES", "DOES NOT PRECEDE"],
-    class: "text-green-700",
+    class: "text-green-600",
   },
   // IS AUTHORITATIVE FOR (Scott, 2026-12-04 11:11 AM: magenta, "like we already agreed")
-  { name: "Authority", from: "Authority", class: "text-fuchsia-700" },
+  { name: "Authority", from: "Authority", class: "text-fuchsia-600" },
 ]
 const CLASSES = {
-  action: "text-cyan-700", // [Add] and the other action names
+  action: "text-cyan-600", // [Add] and the other action names
   plain: "text-neutral-600", // a rule's other words
   label: "text-neutral-400", // a rule's label: `Operation 35:`
   surface: "opacity-60", // a WHY:, UX:, PROVISIONAL: or NOTE: line, whole
