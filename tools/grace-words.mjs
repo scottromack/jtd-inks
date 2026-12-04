@@ -17,7 +17,7 @@ const GROUPS = [
   { name: "Must and may", from: "Must and may", class: "text-blue-700" },
   { name: "How many", from: "How many", class: "text-orange-700" },
   // IF, THEN, WHEN and the condition operators
-  { name: "Conditions", from: "Conditions", class: "text-violet-700" },
+  { name: "Conditions", from: "Conditions", class: "text-purple-700" },
   {
     name: "Timing",
     from: "Endings of a rule",
