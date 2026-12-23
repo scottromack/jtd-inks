@@ -50,7 +50,7 @@ for (const line of g.split("\n")) {
   const h = line.match(/^#+ (.*)$/)
   if (h) {
     if (inside) break
-    inside = ["Reserved words", "The fixed words"].includes(h[1].trim())
+    inside = ["Keywords", "Reserved words", "The fixed words"].includes(h[1].trim())
     continue
   }
   if (!inside) continue
@@ -64,7 +64,7 @@ for (const line of g.split("\n")) {
   }
 }
 if (!groups.length)
-  throw new Error('GRACE-lang.md has no group under "Reserved words"')
+  throw new Error('GRACE-lang.md has no group under "Keywords"')
 const all = groups.flatMap((gr) => gr.words)
 const moved = GROUPS.flatMap((x) => x.move || [])
 for (const w of moved)
